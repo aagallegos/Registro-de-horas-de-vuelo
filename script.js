@@ -1,4 +1,10 @@
+
 const API_URL = "https://script.google.com/macros/s/AKfycbx1RmogJC9gufqHCmEWMVTzFY7NSxgRMjQRpWtE-0VRoZO5Vm694YqHJuBPbzGwvTd3qA/exec";
+async function inicializarAutorizacion() {
+  // Abrir el WebApp de Google para que el usuario se autentique
+  window.open(API_URL, "_blank");
+}
+
 const tabla = document.getElementById("tabla28").querySelector("tbody");
 const infoFilas = document.getElementById("infoFilas");
 const btnAgregarFila = document.getElementById("btnAgregarFila");
@@ -789,6 +795,12 @@ tabla.addEventListener("input", function(e) {
    🔵 6) CARGAR DATOS AUTOMÁTICAMENTE AL ENTRAR A LA PANTALLA
    ============================================================ */
 window.addEventListener("load", () => {
-  cargarDesdeDrive();
+  inicializarAutorizacion();
+
+  // esperar 1 segundo para que el token se establezca
+  setTimeout(() => {
+    cargarDesdeDrive();
+  }, 1000);
 });
+
 
