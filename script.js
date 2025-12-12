@@ -1,3 +1,4 @@
+const API_URL = "https://script.google.com/macros/s/AKfycbx1RmogJC9gufqHCmEWMVTzFY7NSxgRMjQRpWtE-0VRoZO5Vm694YqHJuBPbzGwvTd3qA/exec";
 const tabla = document.getElementById("tabla28").querySelector("tbody");
 const infoFilas = document.getElementById("infoFilas");
 const btnAgregarFila = document.getElementById("btnAgregarFila");
@@ -679,12 +680,6 @@ btnIrAbajo.addEventListener("click", () => {
     });
   }
 });
-
-/* ============================================================
-   🔵 1) URL DEL WEBAPP MULTIUSUARIO
-   ============================================================ */
-const API_URL = "https://script.google.com/macros/s/AKfycbx1RmogJC9gufqHCmEWMVTzFY7NSxgRMjQRpWtE-0VRoZO5Vm694YqHJuBPbzGwvTd3qA/exec"; // <-- PON AQUÍ TU URL
-
 
 
 /* ============================================================
