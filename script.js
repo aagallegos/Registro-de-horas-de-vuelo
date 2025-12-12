@@ -680,4 +680,120 @@ btnIrAbajo.addEventListener("click", () => {
   }
 });
 
+/* ============================================================
+   🔵 1) URL DEL WEBAPP MULTIUSUARIO
+   ============================================================ */
+const API_URL = "https://script.google.com/macros/s/AKfycbx1RmogJC9gufqHCmEWMVTzFY7NSxgRMjQRpWtE-0VRoZO5Vm694YqHJuBPbzGwvTd3qA/exec"; // <-- PON AQUÍ TU URL
+
+
+
+/* ============================================================
+   🔵 2) LEER TODA LA TABLA (solo filas normales)
+   ============================================================ */
+function leerTabla() {
+  const tabla28 = document.getElementById("tabla28");
+  const filas = Array.from(tabla28.querySelectorAll("tbody tr:not(.fila-final)"));
+
+  return filas.map(tr => {
+    return Array.from(tr.cells).map(td => td.innerText.trim());
+  });
+}
+
+
+
+/* ============================================================
+   🔵 3) ESCRIBIR DATOS EN LA TABLA
+   ============================================================ */
+function escribirTabla(datos) {
+  const tabla28 = document.getElementById("tabla28");
+  const tbody = tabla28.querySelector("tbody");
+
+  // Asegurar suficientes filas base
+  while (tbody.querySelectorAll("tr:not(.fila-final)").length < datos.length) {
+    crearFilaBase(); // usa tu propia función existente
+  }
+
+  const filas = Array.from(tbody.querySelectorAll("tr:not(.fila-final)"));
+
+  datos.forEach((filaDatos, i) => {
+    if (!filas[i]) return;
+    filaDatos.forEach((valor, j) => {
+      if (filas[i].cells[j]) {
+        filas[i].cells[j].innerText = valor;
+      }
+    });
+  });
+
+  recalcularTodosLosTotales();
+}
+
+
+
+/* ============================================================
+   🔵 4) FUNCIONES PARA GUARDAR Y CARGAR EN GOOGLE DRIVE
+   ============================================================ */
+let guardando = false; 
+let ultimoCambio = 0;
+
+async function guardarEnDrive() {
+  if (guardando) return;
+  guardando = true;
+
+  const datos = leerTabla();
+  const payload = { tabla: datos };
+
+  try {
+    await fetch(API_URL, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload)
+    });
+    console.log("✔ Datos guardados automáticamente en Drive");
+  } catch (err) {
+    console.error("❌ Error guardando en Drive", err);
+  }
+
+  guardando = false;
+}
+
+async function cargarDesdeDrive() {
+  try {
+    const res = await fetch(API_URL);
+    const json = await res.json();
+
+    if (json.tabla && Array.isArray(json.tabla)) {
+      escribirTabla(json.tabla);
+      console.log("✔ Datos cargados desde Drive");
+    }
+  } catch (err) {
+    console.error("❌ Error cargando datos del Drive", err);
+  }
+}
+
+
+
+/* ============================================================
+   🔵 5) AUTO-GUARDADO AL EDITAR CELDAS (tipo Google Sheets)
+   ============================================================ */
+let autoSaveTimer = null;
+
+tabla.addEventListener("input", function(e) {
+  const cell = e.target;
+  if (!cell || cell.closest(".fila-final")) return;
+
+  // esperar 1 segundo desde el último cambio
+  clearTimeout(autoSaveTimer);
+  autoSaveTimer = setTimeout(() => {
+    guardarEnDrive();
+  }, 1000);
+});
+
+
+
+/* ============================================================
+   🔵 6) CARGAR DATOS AUTOMÁTICAMENTE AL ENTRAR A LA PANTALLA
+   ============================================================ */
+window.addEventListener("load", () => {
+  cargarDesdeDrive();
+});
 
