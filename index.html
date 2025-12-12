@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Libreta de Vuelo Digital</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="viewPort">
+
+  <div id="btnTema">
+    <div class="toggle-ball"></div>
+  </div>
+
+  <div id="pantallaMenu">
+    <h1 id="tituloMenu">REGISTRO DE HORAS</h1>
+    <div class="menu-opcion" id="btnLibreta">LIBRETA DE VUELO DIGITAL</div>
+    <div class="menu-opcion" id="btnHoras">HORAS CONTRATADAS</div>
+    <div class="menu-opcion" id="btnExperiencia">EXPERIENCIA EN AERONAVES</div>
+  </div>
+
+  <div id="pantallaTabla" style="display:none;">
+    <div class="app">
+
+      <header class="app-header">
+        <button id="btnBack"></button>
+        LIBRETA DE VUELO DIGITAL
+      </header>
+
+      <!-- BOTÓN FLOTANTE CORRECTO Y REDUCIDO -->
+      <button id="btnIrAbajo" class="btn-scroll"></button>
+
+      <div id="modalFondo">
+        <div id="modalEditor" contenteditable="true"></div>
+      </div>
+
+      <main class="app-content">
+        <div class="table-wrapper">
+          <table id="tabla28">
+            <thead>
+              <tr>
+                <th rowspan="2" colspan="1">FECHA</th>
+                <th colspan="3">AERONAVE</th>
+                <th colspan="2">VUELO</th>
+                <th colspan="2">TOTAL DE TIEMPO</th>
+                <th colspan="2">PILOTO</th>
+                <th colspan="2">COPILOTO</th>
+                <th colspan="2">DOBLE MANDO</th>
+                <th colspan="2">MECÁNICO DE ABORDO</th>
+                <th colspan="2">HORAS DE TRAVESÍA</th>
+                <th colspan="2">TRIPULACIÓN REFORZADA</th>
+                <th colspan="2">INSTRUCCIÓN SIMULADA</th>
+                <th colspan="2">INSTRUMENTOS REALES</th>
+                <th colspan="2">NOCHE</th>
+                <th colspan="2">INSTRUCTOR DE VUELO</th>
+              </tr>
+
+              <tr>
+                <th>MATRÍCULA</th>
+                <th>TIPO DE AVIÓN</th>
+                <th>N° DE MOTORES</th>
+                <th>DE:</th>
+                <th>A:</th>
+                <th>HORAS</th><th>MIN.</th>
+                <th>HORAS</th><th>MIN.</th>
+                <th>HORAS</th><th>MIN.</th>
+                <th>HORAS</th><th>MIN.</th>
+                <th>HORAS</th><th>MIN.</th>
+                <th>HORAS</th><th>MIN.</th>
+                <th>HORAS</th><th>MIN.</th>
+                <th>HORAS</th><th>MIN.</th>
+                <th>HORAS</th><th>MIN.</th>
+                <th>HORAS</th><th>MIN.</th>
+                <th>HORAS</th><th>MIN.</th>
+              </tr>
+            </thead>
+
+            <tbody></tbody>
+          </table>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+
+        <button id="btnBorrarTabla" class="btn-icon">
+          <svg class="trash" viewBox="0 0 24 24">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="10" y1="3" x2="14" y2="3" />
+            <line x1="12" y1="3" x2="12" y2="6" />
+            <path d="M5 6 L6 21 H18 L19 6 Z" />
+            <line x1="10" y1="10" x2="10" y2="18" />
+            <line x1="14" y1="10" x2="14" y2="18" />
+          </svg>
+        </button>
+
+        <span id="infoFilas" style="display:none;"></span>
+
+        <button class="btn" id="btnAgregarFila">Agregar fila</button>
+
+      </footer>
+
+    </div>
+  </div>
+
+</div>
+
+<div id="modalConfirmacionFondo">
+  <div id="modalConfirmacion">
+    <p>¿Deseas borrar todo el contenido de la tabla?</p>
+    <div class="confirm-buttons">
+      <button id="btnConfirmarBorrado">Aceptar</button>
+      <button id="btnCancelarBorrado">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
